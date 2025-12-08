@@ -303,7 +303,7 @@ threadwork/                         ← GitHub repo / plugin root
 │   └── finish-and-close.md         ← /finish-and-close command
 ├── skills/
 │   ├── brainstorming/SKILL.md
-│   ├── worktree-setup/SKILL.md
+│   ├── branch-setup/SKILL.md
 │   ├── beads-backed-planning/SKILL.md
 │   ├── beads-tdd-execution/SKILL.md
 │   └── finishing/SKILL.md
@@ -402,34 +402,13 @@ If `edit` → walk through each setting. Otherwise:
 
 ### 19. Beads Daemon Mode
 
-**Decision:** Always use `--no-daemon` mode for all `bd` commands
+**OBSOLETE** - This decision is no longer relevant after removing git worktree support.
 
-**Rationale:** The daemon provides convenience features (5-second debounce, socket RPC, auto-sync) that Threadwork doesn't need. Avoiding the daemon eliminates worktree path confusion issues entirely.
+**Original Decision:** Always use `--no-daemon` mode for all `bd` commands
 
-**Implementation:**
+**Reason for Obsolescence:** The `--no-daemon` flag was introduced specifically to avoid path confusion issues when using git worktrees. Since Threadwork now uses standard feature branches instead of worktrees, standard `bd` commands (with daemon) work correctly.
 
-- All skills use `bd --no-daemon <command>`
-- No conditional logic based on worktree detection
-- Explicit `bd sync` when git integration needed
-
-**What we give up:**
-
-- 5-second write debounce (irrelevant - agents don't spam commands)
-- Socket RPC performance (marginal - not latency sensitive)
-- Auto-sync convenience (manual `bd sync` is fine)
-
-**What we gain:**
-
-- No worktree path confusion
-- No stale daemon cache issues
-- Simpler mental model
-- Works identically in main checkout and worktrees
-
-**Rejected alternatives:**
-
-- Environment variable in worktrees (requires direnv, brittle)
-- Detect-and-adapt per skill (complex, error-prone)
-- Daemon in main checkout only (inconsistent behavior)
+**Current State:** Use standard `bd` commands without the `--no-daemon` flag.
 
 ---
 
@@ -441,9 +420,9 @@ If `edit` → walk through each setting. Otherwise:
 
 **What it does:**
 
-1. Injects core workflow overview (brainstorm → worktree → plan → execute → finish)
+1. Injects core workflow overview (brainstorm → branch → plan → execute → finish)
 2. Points Claude to skills for each phase
-3. Reminds about key principles (TDD, subagents don't create issues, `--no-daemon`, etc.)
+3. Reminds about key principles (TDD, subagents don't create issues, etc.)
 
 **What it doesn't do:**
 
@@ -485,7 +464,7 @@ threadwork/
 
 - Threadwork workflow phases
 - Which skill handles which phase  
-- Key constraints (--no-daemon, subagents don't create issues, TDD)
+- Key constraints (subagents don't create issues, TDD)
 - Pointer to read full skill when entering each phase
 
 **Relationship to Beads:**
@@ -603,10 +582,10 @@ Per-skill error handling with consistent conventions across all skills. Beads pe
 
 | Aspect   | Detail                                                           |
 | -------- | ---------------------------------------------------------------- |
-| When     | `git worktree add` fails                                         |
+| When     | `git checkout -b` fails                                          |
 | Causes   | Branch exists, path exists, dirty working directory, permissions |
 | Response | Report specific git error, suggest remediation                   |
-| State    | Clean (worktree creation is atomic - no partial state)           |
+| State    | Clean (branch creation is atomic - no partial state)             |
 
 **Implementation pattern:** Each skill handles its own errors with these conventions. No shared error handling utility, but consistent behavior across skills.
 
@@ -675,7 +654,7 @@ threadwork/                         ← GitHub repo / plugin root
 │   └── finish-and-close.md         ← /finish-and-close command
 ├── skills/
 │   ├── brainstorming/SKILL.md
-│   ├── worktree-setup/SKILL.md
+│   ├── branch-setup/SKILL.md
 │   ├── beads-backed-planning/SKILL.md
 │   ├── beads-tdd-execution/SKILL.md
 │   └── finishing/SKILL.md
@@ -818,7 +797,7 @@ Threadwork will create new epics/tasks alongside them.
 ### Skills
 
 - [ ] `brainstorming` - Explore problem space, produce design doc
-- [ ] `worktree-setup` - Create feature branch + worktree from configured base
+- [ ] `branch-setup` - Create feature branch from configured base
 - [ ] `beads-backed-planning` - Create epic + tasks from design doc, generate plan markdown
 - [ ] `beads-tdd-execution` - Execute a single task using TDD flow
 - [ ] `finishing` - Assess readiness, invoke finish-and-close command
@@ -839,7 +818,7 @@ Threadwork will create new epics/tasks alongside them.
 │        Threadwork handles:               Beads handles:                 │
 │       ┌──────────────────┐              ┌──────────────────┐            │
 │       │ • Brainstorming  │              │ • Epic/task list │            │
-│       │ • Worktree setup │              │ • Dependencies   │            │
+│       │ • branch setup   │              │ • Dependencies   │            │
 │       │ • Branch create  │              │ • Progress notes │            │
 │       │ • TDD execution  │              │ • Ready queue    │            │
 │       │ • Code review    │              │ • Git sync       │            │
@@ -855,7 +834,7 @@ Threadwork will create new epics/tasks alongside them.
 │  │                                                                  │   │
 │  │  0. /init              → .threadwork.yaml + bd init              │   │
 │  │  1. brainstorming      → design doc (markdown)                   │   │
-│  │  2. worktree-setup     → feature branch + worktree               │   │
+│  │  2. branch-setup       → feature branch                          │   │
 │  │  3. beads-planning     → epic + tasks in Beads                   │   │
 │  │  4. generate plan      → markdown from Beads for review          │   │
 │  │  5. bd ready → work    → beads-tdd-execution skill               │   │

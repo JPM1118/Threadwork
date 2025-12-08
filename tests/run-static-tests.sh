@@ -76,7 +76,7 @@ echo ""
 echo "Test 3: Skill files validation"
 EXPECTED_SKILLS=(
     "brainstorming"
-    "worktree-setup"
+    "branch-setup"
     "beads-backed-planning"
     "beads-tdd-execution"
     "executing-plans"

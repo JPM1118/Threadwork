@@ -55,13 +55,13 @@ Read the full plan from Beads:
 
 ```bash
 # Get epic overview
-bd --no-daemon show {epic-id}
+bd show {epic-id}
 
 # Get all tasks
-bd --no-daemon show {epic-id} --children
+bd show {epic-id} --children
 
 # See what's ready
-bd --no-daemon ready
+bd ready
 ```
 
 Create a mental map:
@@ -87,7 +87,7 @@ Before executing, verify the plan still makes sense:
 
 ```bash
 # Update the plan in Beads
-bd --no-daemon edit {task-id} --design "Updated: {new design}"
+bd edit {task-id} --design "Updated: {new design}"
 
 # Or add a new task if something's missing
 # (Only orchestrator creates tasks - report to human if you're a subagent)
@@ -96,7 +96,7 @@ bd --no-daemon edit {task-id} --design "Updated: {new design}"
 ### Document Your Review
 
 ```bash
-bd --no-daemon edit {epic-id} --notes "
+bd edit {epic-id} --notes "
 CRITICAL REVIEW COMPLETE:
 - Plan validated
 - No changes needed (or: Updated task 3 to include X)
@@ -127,7 +127,7 @@ Adjust batch size if:
 1. **Get the ready task:**
 
    ```bash
-   bd --no-daemon ready
+   bd ready
    ```
 
 2. **Use beads-tdd-execution skill:**
@@ -149,7 +149,7 @@ Adjust batch size if:
 5. **Close the task (if orchestrator):**
 
    ```bash
-   bd --no-daemon close {task-id} --reason "Complete. Tests: 42/42 passed. Review: passed."
+   bd close {task-id} --reason "Complete. Tests: 42/42 passed. Review: passed."
    ```
 
 ### Stopping Points
@@ -216,10 +216,10 @@ Wait for feedback before starting next batch.
 
 ```bash
 # If task needs adjustment
-bd --no-daemon edit {task-id} --design "Updated: {changes from feedback}"
+bd edit {task-id} --design "Updated: {changes from feedback}"
 
 # If new discovery needs tracking
-bd --no-daemon edit {epic-id} --notes "FEEDBACK: Adding task for rate limiting"
+bd edit {epic-id} --notes "FEEDBACK: Adding task for rate limiting"
 ```
 
 ## Intelligent Stopping
@@ -291,16 +291,16 @@ Keep Beads updated throughout execution:
 
 ```bash
 # At batch start
-bd --no-daemon edit {epic-id} --notes "Starting batch 2: tasks 4-6"
+bd edit {epic-id} --notes "Starting batch 2: tasks 4-6"
 
 # During execution
-bd --no-daemon edit {task-id} --notes "IN PROGRESS: Implementing..."
+bd edit {task-id} --notes "IN PROGRESS: Implementing..."
 
 # At task completion
-bd --no-daemon close {task-id} --reason "Complete. Evidence: ..."
+bd close {task-id} --reason "Complete. Evidence: ..."
 
 # At batch end
-bd --no-daemon edit {epic-id} --notes "Batch 2 complete. 6/8 tasks done."
+bd edit {epic-id} --notes "Batch 2 complete. 6/8 tasks done."
 ```
 
 ## Error Handling

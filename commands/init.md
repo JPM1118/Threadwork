@@ -47,7 +47,7 @@ git branch -a
 test -f .threadwork.yaml && echo "exists" || echo "not found"
 
 # Check if Beads is initialized (look for .beads directory or bd status)
-bd --no-daemon status 2>/dev/null || echo "beads not initialized"
+bd status 2>/dev/null || echo "beads not initialized"
 ```
 
 ### Step 3: Analyze and Propose Configuration
@@ -92,7 +92,6 @@ Proposed Configuration:
   branch_prefix: feature/
   beads_metadata_branch: beads-metadata
   max_review_cycles: 3
-  worktree_base_path: .claude-worktrees
   plan_docs_path: docs/plans
 
 Proceed with these settings? [Y/n/edit]
@@ -103,7 +102,7 @@ Proceed with these settings? [Y/n/edit]
 **If user confirms (Y or Enter):**
 
 1. Write `.threadwork.yaml` with proposed values
-2. If Beads not initialized, run: `bd --no-daemon init --branch beads-metadata`
+2. If Beads not initialized, run: `bd init --branch beads-metadata`
 3. Report success
 
 **If user wants to edit:**
@@ -113,7 +112,6 @@ Walk through each setting:
 - "Branch prefix [feature/]: "
 - "Beads metadata branch [beads-metadata]: "
 - "Max review cycles [3]: "
-- "Worktree base path [.claude-worktrees]: "
 - "Plan docs path [docs/plans]: "
 
 Then write configuration with user's values.
@@ -140,7 +138,6 @@ beads_metadata_branch: beads-metadata
 max_review_cycles: 3
 
 # Paths
-worktree_base_path: .claude-worktrees
 plan_docs_path: docs/plans
 ```
 
@@ -149,16 +146,14 @@ plan_docs_path: docs/plans
 If Beads was not already initialized:
 
 ```bash
-bd --no-daemon init --branch beads-metadata
+bd init --branch beads-metadata
 ```
-
-**Important:** Always use `--no-daemon` mode for consistency across worktrees.
 
 ### Step 8: Verify and Report
 
 ```bash
 # Verify Beads initialization
-bd --no-daemon status
+bd status
 
 # Verify config file
 cat .threadwork.yaml
@@ -174,7 +169,7 @@ Beads initialized on branch: beads-metadata
 
 Next steps:
 1. Use the brainstorming skill to explore a problem
-2. Use worktree-setup to create a feature branch
+2. Use branch-setup to create a feature branch
 3. Use beads-backed-planning to create your implementation plan
 
 Run `/help threadwork` for more information.
@@ -218,7 +213,6 @@ Run `/help threadwork` for more information.
 
 ## Important Constraints
 
-- **Always use `bd --no-daemon`** for all Beads commands
 - **Never trigger CI/CD** - Beads metadata branch must not be a protected branch
 - **Single confirmation** - Don't ask multiple questions; propose and confirm once
 - **Detect, don't assume** - Always check existing state before making changes

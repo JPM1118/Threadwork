@@ -7,13 +7,13 @@ Create a structured implementation plan using Beads as the source of truth. The 
 Use this skill when:
 
 - You have a clear understanding of what to build (from brainstorming or a design doc)
-- A feature branch/worktree is set up
+- A feature branch is set up
 - You're ready to break work into implementable tasks
 
 ## Prerequisites
 
 1. Threadwork initialized (`.threadwork.yaml` exists)
-2. Beads initialized (`bd --no-daemon status` works)
+2. Beads initialized (`bd status` works)
 3. A design doc or clear problem statement
 
 ## Core Principle: Beads is Source of Truth
@@ -37,7 +37,7 @@ Review the design doc or problem statement. Identify:
 ### Step 2: Create the Epic
 
 ```bash
-bd --no-daemon create \
+bd create \
   --type epic \
   --title "Feature: {Feature Name}" \
   --description "{Why this feature exists, the problem it solves}" \
@@ -72,7 +72,7 @@ Create tasks in order, linking each to the previous:
 
 ```bash
 # Task 1 (no blocker - ready immediately)
-bd --no-daemon create \
+bd create \
   --type task \
   --title "Task 1: {Task Name}" \
   --description "{Why this task}" \
@@ -81,7 +81,7 @@ bd --no-daemon create \
   --parent {epic-id}
 
 # Task 2 (blocked by Task 1)
-bd --no-daemon create \
+bd create \
   --type task \
   --title "Task 2: {Task Name}" \
   --description "{Why}" \
@@ -161,7 +161,7 @@ After all tasks complete, verify with:
 - `{manual verification steps}`
 
 ---
-*Generated from Beads. Regenerate with: `bd --no-daemon show {epic-id} --full`*
+*Generated from Beads. Regenerate with: `bd show {epic-id} --full`*
 ```
 
 ### Step 6: Present for Review
@@ -184,10 +184,10 @@ If the user wants changes:
 
 ```bash
 # Update a task
-bd --no-daemon edit {task-id} --design "{updated design}"
+bd edit {task-id} --design "{updated design}"
 
 # Regenerate markdown by reading from Beads
-bd --no-daemon show {epic-id} --children
+bd show {epic-id} --children
 ```
 
 ## Task Design Guidelines
@@ -241,7 +241,6 @@ Test Cases:
 - **Beads is source of truth** - markdown is regenerable
 - **One issue per task** - not per step
 - **Linear dependencies initially** - `bd ready` returns one task
-- **Always use `bd --no-daemon`**
 - **Don't include TDD steps in tasks** - that's a separate skill
 
 ## Example Session

@@ -223,14 +223,14 @@ When parallelizing work on Beads tasks:
 
 ```bash
 # Mark tasks as in_progress
-bd --no-daemon edit {task-1} --status in_progress --notes "Parallel agent dispatched"
-bd --no-daemon edit {task-2} --status in_progress --notes "Parallel agent dispatched"
-bd --no-daemon edit {task-3} --status in_progress --notes "Parallel agent dispatched"
+bd edit {task-1} --status in_progress --notes "Parallel agent dispatched"
+bd edit {task-2} --status in_progress --notes "Parallel agent dispatched"
+bd edit {task-3} --status in_progress --notes "Parallel agent dispatched"
 
 # After agents complete
-bd --no-daemon close {task-1} --reason "Fixed: {summary}"
-bd --no-daemon close {task-2} --reason "Fixed: {summary}"
-bd --no-daemon close {task-3} --reason "Fixed: {summary}"
+bd close {task-1} --reason "Fixed: {summary}"
+bd close {task-2} --reason "Fixed: {summary}"
+bd close {task-3} --reason "Fixed: {summary}"
 ```
 
 ## Example: Parallel Bug Fixing

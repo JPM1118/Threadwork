@@ -157,7 +157,7 @@ MINOR issues are tracked but not immediately fixed:
 
 ```bash
 # Add to task notes in Beads
-bd --no-daemon edit {task-id} --notes "
+bd edit {task-id} --notes "
 CODE REVIEW COMPLETE:
 - Fixed 1 critical (SQL injection)
 - Fixed 2 important (null check, race condition)
@@ -199,7 +199,7 @@ After 3 review cycles with unfixed issues:
 
 ```bash
 # Update Beads with escalation
-bd --no-daemon edit {task-id} --notes "
+bd edit {task-id} --notes "
 ESCALATION REQUIRED:
 - 3 review cycles completed
 - Remaining issues:
@@ -247,10 +247,10 @@ Record all review activity in Beads notes:
 
 ```bash
 # Before review
-bd --no-daemon edit {task-id} --notes "Requesting code review..."
+bd edit {task-id} --notes "Requesting code review..."
 
 # After review
-bd --no-daemon edit {task-id} --notes "
+bd edit {task-id} --notes "
 CODE REVIEW #1:
 - 0 critical, 2 important, 1 minor
 - Fixing important issues...

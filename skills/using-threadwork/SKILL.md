@@ -43,7 +43,7 @@ Before every significant action, execute this checklist:
 | Task | Skill to Use |
 |------|--------------|
 | Exploring a problem | `brainstorming` |
-| Setting up feature branch | `worktree-setup` |
+| Setting up feature branch | `branch-setup` |
 | Creating implementation plan | `beads-backed-planning` |
 | Executing a single task | `beads-tdd-execution` |
 | Running multiple tasks | `executing-plans` |
@@ -188,7 +188,7 @@ executing-plans → finishing → /finish-and-close command
 
 ### Chain 4: Starting New Work
 ```
-brainstorming → worktree-setup → beads-backed-planning
+brainstorming → branch-setup → beads-backed-planning
 ```
 
 ## Error Handling
@@ -212,7 +212,7 @@ brainstorming → worktree-setup → beads-backed-planning
 │     ↓                                                       │
 │  brainstorming (explore problem)                            │
 │     ↓                                                       │
-│  worktree-setup (create branch)                             │
+│  branch-setup (create branch)                             │
 │     ↓                                                       │
 │  beads-backed-planning (create tasks)                       │
 │     ↓                                                       │
@@ -236,25 +236,22 @@ brainstorming → worktree-setup → beads-backed-planning
 
 ## Key Beads Commands Reference
 
-Always use `--no-daemon` with all Beads commands:
-
 ```bash
-bd --no-daemon status         # Check Beads status
-bd --no-daemon ready          # Get next ready task
-bd --no-daemon show {id}      # View task/epic details
-bd --no-daemon create ...     # Create new issue
-bd --no-daemon edit ...       # Update issue
-bd --no-daemon close ...      # Close issue
+bd status         # Check Beads status
+bd ready          # Get next ready task
+bd show {id}      # View task/epic details
+bd create ...     # Create new issue
+bd edit ...       # Update issue
+bd close ...      # Close issue
 ```
 
 ## Key Constraints (Memorize These)
 
-1. **Always use `bd --no-daemon`** for all Beads commands
-2. **Subagents NEVER create issues** - they report, orchestrator decides
-3. **Beads is source of truth** - markdown is regenerable
-4. **Verify before claiming complete** - no assumptions
-5. **TDD is mandatory** - RED before GREEN
-6. **Use skills or fail** - this is not optional
+1. **Subagents NEVER create issues** - they report, orchestrator decides
+2. **Beads is source of truth** - markdown is regenerable
+3. **Verify before claiming complete** - no assumptions
+4. **TDD is mandatory** - RED before GREEN
+5. **Use skills or fail** - this is not optional
 
 ## Final Reminder
 

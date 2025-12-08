@@ -212,7 +212,7 @@ npm test -- --grep "original failing test"
 Update Beads notes with what was found and fixed:
 
 ```bash
-bd --no-daemon edit {task-id} --notes "
+bd edit {task-id} --notes "
 BUG ANALYSIS:
 - Symptom: Test X failing with error Y
 - Root cause: Function Z assumed A but received B
@@ -294,13 +294,13 @@ When debugging a Beads task:
 
 ```bash
 # Update status to show debugging in progress
-bd --no-daemon edit {task-id} --notes "DEBUGGING: Investigating test failure in auth module"
+bd edit {task-id} --notes "DEBUGGING: Investigating test failure in auth module"
 
 # After finding root cause
-bd --no-daemon edit {task-id} --notes "ROOT CAUSE FOUND: Race condition in token refresh"
+bd edit {task-id} --notes "ROOT CAUSE FOUND: Race condition in token refresh"
 
 # After fix verified
-bd --no-daemon edit {task-id} --notes "FIXED: Added mutex around token refresh. Tests passing (42/42)"
+bd edit {task-id} --notes "FIXED: Added mutex around token refresh. Tests passing (42/42)"
 ```
 
 ## Error Handling

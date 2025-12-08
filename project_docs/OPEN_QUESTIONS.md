@@ -43,7 +43,7 @@ threadwork/                         <- GitHub repo / plugin
 │   └── finish-and-close.md
 ├── skills/
 │   ├── brainstorming/SKILL.md
-│   ├── worktree-setup/SKILL.md
+│   ├── branch-setup/SKILL.md
 │   ├── beads-backed-planning/SKILL.md
 │   ├── beads-tdd-execution/SKILL.md
 │   └── finishing/SKILL.md
@@ -58,12 +58,12 @@ See Decision #15 and #24 in DESIGN_DECISIONS.md
 
 ### ~~Q: MVP Scope Definition~~
 
-**Resolved:** Full workflow including worktree management
+**Resolved:** Full workflow including branch management
 
 **MVP Skills:**
 
 - `brainstorming`
-- `worktree-setup`
+- `branch-setup`
 - `beads-backed-planning`
 - `beads-tdd-execution`
 - `finishing`
@@ -94,13 +94,13 @@ See Decision #17 in DESIGN_DECISIONS.md
 
 ---
 
-### ~~Q: Worktree + Beads Daemon Interaction~~
+### ~~Q: Beads Daemon Mode~~ (OBSOLETE)
 
-**Resolved:** Always use `--no-daemon` mode for all `bd` commands.
+**Originally Resolved:** Always use `--no-daemon` mode for all `bd` commands.
 
-The daemon's benefits (debounce, RPC, auto-sync) aren't needed for agent workflows. Using `--no-daemon` everywhere eliminates worktree path confusion and provides consistent behavior.
+**Current Status:** This decision is obsolete. Since Threadwork now uses standard feature branches instead of git worktrees, standard `bd` commands (with daemon) work correctly.
 
-See Decision #19 in DESIGN_DECISIONS.md
+See Decision #19 in DESIGN_DECISIONS.md (marked obsolete)
 
 ---
 
@@ -132,7 +132,7 @@ Per-skill error handling with consistent conventions:
 - Not initialized â†’ stop, tell user to run `/init`
 - Network/sync fails â†’ context-dependent (warn during work, fail hard during finish)
 - Task creation fails mid-epic â†’ leave partial state, report what succeeded/failed
-- Worktree creation fails â†’ report git error, suggest remediation
+- Branch creation fails â†' report git error, suggest remediation
 
 ---
 

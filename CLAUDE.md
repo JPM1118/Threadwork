@@ -37,7 +37,7 @@ examples/           Example configuration
 The plugin implements this lifecycle:
 1. `/init` - Create `.threadwork.yaml`, initialize Beads on `beads-metadata` branch
 2. `brainstorming` skill - Explore problem space
-3. `worktree-setup` skill - Create git worktree for isolated development
+3. `branch-setup` skill - Create feature branch
 4. `beads-backed-planning` skill - Create epic + tasks in Beads
 5. `beads-tdd-execution` skill - Implement each task (RED-GREEN-REFACTOR)
 6. `verification-before-completion` skill - Require evidence before claiming done
@@ -51,9 +51,8 @@ The plugin implements this lifecycle:
 2. **Linear task dependencies** - `bd ready` always returns exactly one next task
 3. **TDD enforced** - RED (failing test) before GREEN (implementation), always
 4. **Subagents never create issues** - They report discoveries; orchestrator decides
-5. **Always use `bd --no-daemon`** - Avoids worktree path confusion
-6. **Skill-invokes-command pattern** - Skills handle judgment; commands handle deterministic execution
-7. **One Beads issue per task** - Tasks contain multiple TDD steps in their design field
+5. **Skill-invokes-command pattern** - Skills handle judgment; commands handle deterministic execution
+6. **One Beads issue per task** - Tasks contain multiple TDD steps in their design field
 
 ### Orchestrator/Subagent Model
 
@@ -77,7 +76,6 @@ base_branch: dev                      # Branch to create features from
 branch_prefix: feature/               # Feature branch naming
 beads_metadata_branch: beads-metadata # Isolated Beads storage (avoids CI triggers)
 max_review_cycles: 3                  # Code review attempt limit
-worktree_base_path: .claude-worktrees # Worktree location
 plan_docs_path: docs/plans            # Generated plan markdown location
 ```
 

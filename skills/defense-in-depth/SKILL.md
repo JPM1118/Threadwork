@@ -294,7 +294,7 @@ When implementing a feature, verify:
 When you find a root cause, add defense-in-depth:
 
 ```bash
-bd --no-daemon edit {task-id} --notes "
+bd edit {task-id} --notes "
 FIX APPLIED:
 - Root cause: Missing validation in API layer
 - Layer 1 (Entry): Added userId validation

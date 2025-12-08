@@ -26,6 +26,7 @@ Developers using Beads for task tracking need a visual way to see their epics, t
 ### Existing Implementation
 
 The beads-visualizer project has been scaffolded with:
+
 - React 18 + Vite for fast development
 - Basic project structure in `examples/beads-visualizer/`
 
@@ -40,6 +41,7 @@ The beads-visualizer project has been scaffolded with:
 ### Overview
 
 A React single-page application that:
+
 1. Runs a shell script to export Beads data to JSON
 2. Fetches the JSON and renders a Kanban board
 3. Shows expandable task cards with full details
@@ -61,8 +63,8 @@ A React single-page application that:
                           ↑
 ┌─────────────────────────────────────────────────────────────┐
 │  scripts/export-beads.sh                                    │
-│  └─→ bd --no-daemon list (get IDs)                         │
-│  └─→ bd --no-daemon show --json <ids> (get full data)      │
+│  └─→ bd list (get IDs)                         │
+│  └─→ bd show --json <ids> (get full data)      │
 │  └─→ Output: public/data/beads.json                        │
 └─────────────────────────────────────────────────────────────┘
                           ↑
@@ -82,7 +84,7 @@ A React single-page application that:
 ```bash
 #!/bin/bash
 # Export all Beads issues to JSON for the visualizer
-bd --no-daemon show --json $(bd --no-daemon list --format '{{.ID}}' | tr '\n' ' ') > public/data/beads.json
+bd show --json $(bd list --format '{{.ID}}' | tr '\n' ' ') > public/data/beads.json
 ```
 
 #### Component 2: Kanban Board
@@ -90,6 +92,7 @@ bd --no-daemon show --json $(bd --no-daemon list --format '{{.ID}}' | tr '\n' ' 
 **Purpose:** Main visualization container
 **Location:** `src/components/KanbanBoard.jsx`
 **Responsibilities:**
+
 - Fetch beads.json on load
 - Group tasks by status
 - Render columns for each status
@@ -99,6 +102,7 @@ bd --no-daemon show --json $(bd --no-daemon list --format '{{.ID}}' | tr '\n' ' 
 **Purpose:** Display individual task
 **Location:** `src/components/TaskCard.jsx`
 **Features:**
+
 - Show title, ID, priority badge
 - Expandable to show description, design, acceptance criteria, notes
 - Visual indicator for blocked status
@@ -108,6 +112,7 @@ bd --no-daemon show --json $(bd --no-daemon list --format '{{.ID}}' | tr '\n' ' 
 **Purpose:** Display epic summary above tasks
 **Location:** `src/components/EpicHeader.jsx`
 **Features:**
+
 - Epic title and description
 - Progress bar (tasks completed / total)
 - Acceptance criteria
@@ -117,6 +122,7 @@ bd --no-daemon show --json $(bd --no-daemon list --format '{{.ID}}' | tr '\n' ' 
 ### Decision 1: Data Fetching Strategy
 
 **Options:**
+
 1. Express API server - runs bd commands on demand
 2. Static JSON export - shell script generates JSON, frontend reads it
 3. WebSocket/SSE - real-time updates from bd daemon
@@ -124,6 +130,7 @@ bd --no-daemon show --json $(bd --no-daemon list --format '{{.ID}}' | tr '\n' ' 
 **Decision:** Static JSON export (Option 2)
 
 **Rationale:**
+
 - Simplest to implement
 - No additional server process
 - Works offline once exported
@@ -134,6 +141,7 @@ bd --no-daemon show --json $(bd --no-daemon list --format '{{.ID}}' | tr '\n' ' 
 ### Decision 2: Kanban Column Organization
 
 **Options:**
+
 1. Status columns: ready, in_progress, blocked, closed
 2. Priority columns: P0, P1, P2, P3
 3. Type columns: epic, task, bug
@@ -141,6 +149,7 @@ bd --no-daemon show --json $(bd --no-daemon list --format '{{.ID}}' | tr '\n' ' 
 **Decision:** Status columns (Option 1)
 
 **Rationale:**
+
 - Most intuitive for workflow tracking
 - Matches Beads status model
 - Clear visual of work state
@@ -148,6 +157,7 @@ bd --no-daemon show --json $(bd --no-daemon list --format '{{.ID}}' | tr '\n' ' 
 ### Decision 3: Task Card Expansion
 
 **Options:**
+
 1. Modal popup for details
 2. Inline expansion (accordion)
 3. Side panel
@@ -155,6 +165,7 @@ bd --no-daemon show --json $(bd --no-daemon list --format '{{.ID}}' | tr '\n' ' 
 **Decision:** Inline expansion (Option 2)
 
 **Rationale:**
+
 - Keeps context visible
 - No modal management complexity
 - Natural reading flow

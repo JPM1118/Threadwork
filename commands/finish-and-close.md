@@ -79,20 +79,12 @@ git push origin $base_branch
 #### Step 5: Close Epic in Beads
 
 ```bash
-bd --no-daemon close {epic-id} --reason "Merged to {base_branch}. {N} tasks completed."
+bd close {epic-id} --reason "Merged to {base_branch}. {N} tasks completed."
 ```
 
 #### Step 6: Cleanup
 
 ```bash
-# Get worktree path
-worktree_path=$(git worktree list | grep {feature_branch} | awk '{print $1}')
-
-# Remove worktree (if exists and not current directory)
-if [ -n "$worktree_path" ] && [ "$worktree_path" != "$(pwd)" ]; then
-    git worktree remove "$worktree_path"
-fi
-
 # Delete feature branch
 git branch -d {feature_branch}
 ```
@@ -107,7 +99,6 @@ Merged: {feature_branch} → {base_branch}
 Commit: {merge-commit-hash}
 
 Cleanup:
-- Worktree removed: {path}
 - Branch deleted: {feature_branch}
 ```
 
@@ -143,7 +134,7 @@ git push -u origin $feature_branch
 base_branch=$(grep base_branch .threadwork.yaml | cut -d: -f2 | tr -d ' ')
 
 # Get epic info for PR description
-epic_title=$(bd --no-daemon show {epic-id} --format json | jq -r '.title')
+epic_title=$(bd show {epic-id} --format json | jq -r '.title')
 
 # Create PR using gh CLI
 gh pr create \
@@ -177,7 +168,7 @@ Beads epic: {epic-id}
 The epic stays open until the PR is merged:
 
 ```bash
-bd --no-daemon edit {epic-id} --notes "PR created: #{pr-number}. Awaiting review and merge."
+bd edit {epic-id} --notes "PR created: #{pr-number}. Awaiting review and merge."
 ```
 
 #### Step 5: Report Success
@@ -216,7 +207,7 @@ If not merged, abort with message.
 #### Step 2: Close Epic
 
 ```bash
-bd --no-daemon close {epic-id} --reason "PR #{pr-number} merged. Feature complete."
+bd close {epic-id} --reason "PR #{pr-number} merged. Feature complete."
 ```
 
 #### Step 3: Cleanup Local
@@ -224,12 +215,6 @@ bd --no-daemon close {epic-id} --reason "PR #{pr-number} merged. Feature complet
 ```bash
 # Fetch to get merge commit
 git fetch origin
-
-# Remove worktree
-worktree_path=$(git worktree list | grep {feature_branch} | awk '{print $1}')
-if [ -n "$worktree_path" ]; then
-    git worktree remove "$worktree_path"
-fi
 
 # Delete local branch
 git branch -d {feature_branch}
@@ -243,7 +228,6 @@ Cleanup complete!
 Epic: {epic-id} (closed)
 PR: #{pr-number} (merged)
 Branch: {feature_branch} (deleted)
-Worktree: {path} (removed)
 ```
 
 ## Error Handling
@@ -256,12 +240,11 @@ Worktree: {path} (removed)
 | PR creation fails | "PR creation failed: {error}. Try creating manually." |
 | gh CLI not found | "GitHub CLI (gh) not found. Install with: brew install gh" |
 | Epic not found | "Epic {id} not found. Check the ID and try again." |
-| Branch not found | "Branch {name} not found. Are you in the right worktree?" |
+| Branch not found | "Branch {name} not found. Are you on the correct branch?" |
 
 ## Important Constraints
 
 - **This command does NOT make judgment calls** - the finishing skill does that
-- **Always use `bd --no-daemon`**
 - **Don't force-delete branches** - use -d not -D
 - **Preserve the audit trail** - epic notes capture what happened
 - **PR strategy keeps epic open** - close only after PR merges
@@ -276,7 +259,7 @@ git revert -m 1 {merge-commit-hash}
 git push origin {base_branch}
 
 # Reopen epic
-bd --no-daemon reopen {epic-id} --reason "Merge reverted due to: {reason}"
+bd reopen {epic-id} --reason "Merge reverted due to: {reason}"
 ```
 
 If the PR needs to be closed without merging:
@@ -286,5 +269,5 @@ If the PR needs to be closed without merging:
 gh pr close {pr-number}
 
 # Update epic
-bd --no-daemon edit {epic-id} --notes "PR #{pr-number} closed without merge. Reason: {reason}"
+bd edit {epic-id} --notes "PR #{pr-number} closed without merge. Reason: {reason}"
 ```

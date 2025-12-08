@@ -15,7 +15,7 @@ Use this skill when:
 1. All tasks in the epic are closed
 2. All tests pass
 3. Code review complete (or not required)
-4. You're in the feature worktree/branch
+4. You're on the feature branch
 
 ## Skill Workflow
 
@@ -23,7 +23,7 @@ Use this skill when:
 
 ```bash
 # Check epic status
-bd --no-daemon show {epic-id} --children
+bd show {epic-id} --children
 ```
 
 Verify:
@@ -136,7 +136,6 @@ URL: {pr-url}
 Awaiting: {review|CI|approval}
 
 Cleanup:
-- Worktree: {removed|kept}
 - Branch: {deleted|kept for PR}
 ```
 
@@ -200,7 +199,7 @@ User: I think the JWT feature is ready to land
 Claude: I'll assess the feature for completion and determine the landing strategy.
 
 [Checking epic status]
-bd --no-daemon show bd-a3f --children
+bd show bd-a3f --children
 
 Epic: bd-a3f (JWT Authentication)
 ├── Task 1: bd-b4c (closed) ✓

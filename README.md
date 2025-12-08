@@ -31,8 +31,8 @@ Combines workflow orchestration patterns from [Superpowers](https://github.com/o
 # 2. Brainstorm the feature (optional)
 # Use the brainstorming skill to explore the problem
 
-# 3. Set up worktree
-# Use worktree-setup skill to create isolated branch
+# 3. Set up feature branch
+# Use branch-setup skill to create feature branch
 
 # 4. Create plan
 # Use beads-backed-planning skill to create epic + tasks
@@ -56,7 +56,7 @@ threadwork/
 │   └── finish-and-close.md            # /finish-and-close - completion command
 ├── skills/
 │   ├── brainstorming/                 # Explore problem space
-│   ├── worktree-setup/                # Create feature branch + worktree
+│   ├── branch-setup/                  # Create feature branch
 │   ├── beads-backed-planning/         # Create epic + tasks
 │   ├── beads-tdd-execution/           # TDD implementation
 │   ├── executing-plans/               # Staged execution with checkpoints
@@ -93,7 +93,7 @@ threadwork/
 │                                                             │
 │  1. /init              → .threadwork.yaml + bd init         │
 │  2. brainstorming      → design doc (markdown)              │
-│  3. worktree-setup     → feature branch + worktree          │
+│  3. branch-setup       → feature branch                     │
 │  4. beads-planning     → epic + tasks in Beads              │
 │  5. For each task:                                          │
 │     - beads-tdd-execution (implement)                       │
@@ -121,7 +121,6 @@ beads_metadata_branch: beads-metadata
 max_review_cycles: 3
 
 # Paths
-worktree_base_path: .claude-worktrees
 plan_docs_path: docs/plans
 ```
 
@@ -132,7 +131,7 @@ plan_docs_path: docs/plans
 | Skill | Purpose |
 |-------|---------|
 | `brainstorming` | Explore problem space, produce design document |
-| `worktree-setup` | Create git worktree for isolated development |
+| `branch-setup` | Create feature branch |
 | `beads-backed-planning` | Create epic + tasks in Beads |
 | `beads-tdd-execution` | Implement task using TDD (RED-GREEN-REFACTOR) |
 | `executing-plans` | Staged execution with checkpoints between batches |
@@ -174,11 +173,10 @@ Complete a feature and close the epic. Handles merge or PR creation based on the
 
 1. **Beads is source of truth** - Markdown is regenerable
 2. **Subagents never create issues** - They report, orchestrator decides
-3. **Always use `bd --no-daemon`** - Avoids worktree path confusion
-4. **TDD is mandatory** - RED before GREEN, always
-5. **Verify before claiming complete** - No assumptions, only evidence
-6. **Use skills or fail** - Skills exist because agents fail without them
-7. **Orchestrator owns lifecycle** - Status changes, closing tasks
+3. **TDD is mandatory** - RED before GREEN, always
+4. **Verify before claiming complete** - No assumptions, only evidence
+5. **Use skills or fail** - Skills exist because agents fail without them
+6. **Orchestrator owns lifecycle** - Status changes, closing tasks
 
 ## Prerequisites
 

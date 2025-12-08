@@ -50,7 +50,7 @@ threadwork/                         <- GitHub repo / plugin
 │   └── finish-and-close.md         <- Merge/cleanup command
 ├── skills/
 │   ├── brainstorming/SKILL.md
-│   ├── worktree-setup/SKILL.md
+│   ├── branch-setup/SKILL.md
 │   ├── beads-backed-planning/SKILL.md
 │   ├── beads-tdd-execution/SKILL.md
 │   └── finishing/SKILL.md
