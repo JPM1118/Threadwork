@@ -5,6 +5,7 @@ Initialize Threadwork in the current project. This command detects your project'
 ## Prerequisites
 
 Before running this command, ensure:
+
 1. You are in a git repository
 2. The Beads CLI (`bd`) is installed: `npm install -g @anthropic/beads`
 
@@ -54,17 +55,20 @@ bd --no-daemon status 2>/dev/null || echo "beads not initialized"
 Based on detection results, determine:
 
 **Base Branch Detection:**
+
 - If `dev` branch exists → propose `base_branch: dev`
 - Else if `develop` branch exists → propose `base_branch: develop`
 - Else if `main` branch exists → propose `base_branch: main`
 - Else → propose `base_branch: main` (will be created)
 
 **Branch Prefix Detection:**
+
 - Look for existing `feature/*` branches → propose `branch_prefix: feature/`
 - Look for existing `feat/*` branches → propose `branch_prefix: feat/`
 - Otherwise → propose `branch_prefix: feature/`
 
 **Beads State:**
+
 - If Beads initialized on a branch other than `beads-metadata`, warn about CI/CD risk
 - If Beads not initialized, plan to run `bd init --branch beads-metadata`
 
@@ -97,12 +101,14 @@ Proceed with these settings? [Y/n/edit]
 ### Step 5: Handle User Response
 
 **If user confirms (Y or Enter):**
+
 1. Write `.threadwork.yaml` with proposed values
 2. If Beads not initialized, run: `bd --no-daemon init --branch beads-metadata`
 3. Report success
 
 **If user wants to edit:**
 Walk through each setting:
+
 - "Base branch [dev]: "
 - "Branch prefix [feature/]: "
 - "Beads metadata branch [beads-metadata]: "
@@ -159,6 +165,7 @@ cat .threadwork.yaml
 ```
 
 Report success:
+
 ```
 Threadwork initialized successfully!
 
@@ -186,20 +193,24 @@ Run `/help threadwork` for more information.
 ## Migration Scenarios
 
 ### Greenfield Project (no git)
+
 1. Ask user to run `git init` first
 2. Then re-run `/init`
 
 ### Existing Project Without Beads
+
 1. Detect branch structure
 2. Initialize Beads on `beads-metadata` branch
 3. Create `.threadwork.yaml`
 
 ### Existing Project With Beads
+
 1. Check which branch Beads uses
 2. If not `beads-metadata`, warn about CI/CD risk
 3. Create `.threadwork.yaml` pointing to existing Beads branch (with warning)
 
 ### Already Configured
+
 1. Show current configuration
 2. Ask if user wants to reconfigure
 3. If yes, proceed as normal
