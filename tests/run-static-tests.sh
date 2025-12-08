@@ -89,6 +89,12 @@ EXPECTED_SKILLS=(
     "defense-in-depth"
     "dispatching-parallel-agents"
     "using-threadwork"
+    "condition-based-waiting"
+    "requesting-code-review"
+    "sharing-skills"
+    "testing-anti-patterns"
+    "testing-skills-with-subagents"
+    "writing-skills"
 )
 
 for skill in "${EXPECTED_SKILLS[@]}"; do

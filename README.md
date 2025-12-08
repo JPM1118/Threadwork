@@ -68,7 +68,13 @@ threadwork/
 │   ├── root-cause-tracing/            # Deep debugging
 │   ├── defense-in-depth/              # Multi-layer validation
 │   ├── dispatching-parallel-agents/   # Concurrent problem solving
-│   └── using-threadwork/              # Meta-skill for workflow discipline
+│   ├── using-threadwork/              # Meta-skill for workflow discipline
+│   ├── condition-based-waiting/       # Wait for conditions, not time
+│   ├── testing-anti-patterns/         # Avoid common testing mistakes
+│   ├── requesting-code-review/        # Dispatch code review agent
+│   ├── sharing-skills/                # Contribute skills upstream
+│   ├── testing-skills-with-subagents/ # Verify skills work under pressure
+│   └── writing-skills/                # Create new skills with TDD
 ├── hooks/
 │   ├── hooks.json                     # Hook registration
 │   └── session-start.sh               # Session startup script
@@ -143,12 +149,18 @@ plan_docs_path: docs/plans
 | `root-cause-tracing` | Trace problems to their source, not symptoms |
 | `defense-in-depth` | Validate at every layer data traverses |
 | `dispatching-parallel-agents` | Solve independent problems concurrently |
+| `condition-based-waiting` | Wait for conditions, not arbitrary timeouts |
+| `testing-anti-patterns` | Avoid common testing mistakes |
 
 ### Meta Skills
 
 | Skill | Purpose |
 |-------|---------|
 | `using-threadwork` | Ensure skills are discovered and used consistently |
+| `requesting-code-review` | Dispatch code reviewer agent |
+| `sharing-skills` | Contribute skills to upstream repository |
+| `testing-skills-with-subagents` | Verify skills work under pressure |
+| `writing-skills` | Create new skills using TDD methodology |
 
 ## Commands
 

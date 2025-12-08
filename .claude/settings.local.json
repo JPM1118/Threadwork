@@ -9,7 +9,11 @@
       "Bash(bash scripts/test-export.sh:*)",
       "Bash(cat:*)",
       "WebFetch(domain:github.com)",
-      "Bash(git checkout:*)"
+      "Bash(git checkout:*)",
+      "Bash(find:*)",
+      "Bash(xargs:*)",
+      "Bash(ls:*)",
+      "Bash(./tests/run-static-tests.sh:*)"
     ],
     "deny": [],
     "ask": []

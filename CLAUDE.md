@@ -16,7 +16,7 @@ Threadwork is a Claude Code plugin for structured development workflows with per
 ./tests/run-static-tests.sh
 ```
 
-The tests validate: plugin manifest, hook JSON output, all 14 SKILL.md files, schema validity, and example configuration.
+The tests validate: plugin manifest, hook JSON output, all 20 SKILL.md files, schema validity, and example configuration.
 
 Pressure testing and E2E tests are manual - see `tests/TESTING_STRATEGY.md` for procedures.
 
@@ -26,7 +26,7 @@ Pressure testing and E2E tests are manual - see `tests/TESTING_STRATEGY.md` for 
 
 ```
 commands/           User-facing commands (/init, /finish-and-close)
-skills/             14 reusable workflow skills (Markdown instructions)
+skills/             20 reusable workflow skills (Markdown instructions)
 hooks/              Session lifecycle hooks (session-start.sh)
 schemas/            JSON Schema for .threadwork.yaml validation
 examples/           Example configuration
