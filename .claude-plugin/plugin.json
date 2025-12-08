@@ -13,6 +13,7 @@
     "planning",
     "persistent-memory"
   ],
+  "license": "MIT",
   "dependencies": {
     "beads": ">=0.1.0"
   }
