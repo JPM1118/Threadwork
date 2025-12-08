@@ -16,10 +16,10 @@ Combines workflow orchestration patterns from [Superpowers](https://github.com/o
 
 ```bash
 # Add the marketplace (one-time)
-/plugin marketplace add your-org/threadwork
+/plugin marketplace add JPM1118/Threadwork
 
 # Install the plugin
-/plugin install threadwork@your-org
+/plugin install threadwork@Threadwork
 ```
 
 ## Quick Start
