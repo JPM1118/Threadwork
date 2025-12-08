@@ -1,0 +1,19 @@
+{
+  "name": "threadwork",
+  "description": "Structured development workflows with persistent memory via Beads",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jack McCormick"
+  },
+  "repository": "https://github.com/your-org/threadwork",
+  "keywords": [
+    "workflow",
+    "tdd",
+    "beads",
+    "planning",
+    "persistent-memory"
+  ],
+  "dependencies": {
+    "beads": ">=0.1.0"
+  }
+}

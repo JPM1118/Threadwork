@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/your-org/threadwork/schemas/threadwork-config.schema.json",
+  "title": "Threadwork Configuration",
+  "description": "Configuration schema for Threadwork plugin (.threadwork.yaml)",
+  "type": "object",
+  "properties": {
+    "base_branch": {
+      "type": "string",
+      "description": "The branch to create feature branches from",
+      "default": "dev",
+      "examples": ["dev", "main", "develop"]
+    },
+    "branch_prefix": {
+      "type": "string",
+      "description": "Prefix for feature branch names",
+      "default": "feature/",
+      "examples": ["feature/", "feat/", ""]
+    },
+    "beads_metadata_branch": {
+      "type": "string",
+      "description": "Branch where Beads stores its metadata (should not trigger CI/CD)",
+      "default": "beads-metadata"
+    },
+    "max_review_cycles": {
+      "type": "integer",
+      "description": "Maximum number of code review fix cycles before escalating to human",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "worktree_base_path": {
+      "type": "string",
+      "description": "Base path for git worktrees (relative to home directory or absolute)",
+      "default": ".claude-worktrees",
+      "examples": [".claude-worktrees", "/tmp/worktrees"]
+    },
+    "plan_docs_path": {
+      "type": "string",
+      "description": "Path where plan markdown files are generated",
+      "default": "docs/plans"
+    }
+  },
+  "additionalProperties": false
+}
