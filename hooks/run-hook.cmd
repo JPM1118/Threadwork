@@ -1,42 +1,33 @@
+: << 'CMDBLOCK'
 @echo off
-REM Polyglot script: Works as both Windows batch and Unix shell
-REM Windows: run-hook.cmd script-name [args...]
-REM Unix: run-hook.cmd script-name [args...] (via bash)
+REM Polyglot wrapper: runs .sh scripts cross-platform
+REM Usage: run-hook.cmd <script-name> [args...]
+REM The script should be in the same directory as this wrapper
 
-REM Check for script name argument
 if "%~1"=="" (
-    echo Usage: run-hook.cmd script-name [args...]
+    echo run-hook.cmd: missing script name >&2
     exit /b 1
 )
 
-REM Get the directory containing this script
-set "HOOK_DIR=%~dp0"
-
-REM Try to find Git Bash or WSL bash
-where git >nul 2>&1
-if %ERRORLEVEL% equ 0 (
-    REM Use Git Bash
-    for /f "tokens=*" %%i in ('where git') do set "GIT_PATH=%%~dpi"
-    set "BASH_PATH=%GIT_PATH%..\bin\bash.exe"
-    if exist "%BASH_PATH%" (
-        "%BASH_PATH%" "%HOOK_DIR%%~1" %2 %3 %4 %5 %6 %7 %8 %9
-        exit /b %ERRORLEVEL%
-    )
-)
-
-REM Try WSL bash
-where wsl >nul 2>&1
-if %ERRORLEVEL% equ 0 (
-    wsl bash "%HOOK_DIR%%~1" %2 %3 %4 %5 %6 %7 %8 %9
+REM Try Git Bash first (most common on Windows)
+if exist "C:\Program Files\Git\bin\bash.exe" (
+    "C:\Program Files\Git\bin\bash.exe" -l "%~dp0%~1" %2 %3 %4 %5 %6 %7 %8 %9
     exit /b %ERRORLEVEL%
 )
 
-REM Try bash directly (MSYS2, Cygwin, etc.)
+REM Try bash on PATH (MSYS2, Cygwin, WSL interop)
 where bash >nul 2>&1
 if %ERRORLEVEL% equ 0 (
-    bash "%HOOK_DIR%%~1" %2 %3 %4 %5 %6 %7 %8 %9
+    bash "%~dp0%~1" %2 %3 %4 %5 %6 %7 %8 %9
     exit /b %ERRORLEVEL%
 )
 
-echo Error: No bash interpreter found (Git Bash, WSL, or native bash required)
+echo run-hook.cmd: no bash interpreter found >&2
 exit /b 1
+CMDBLOCK
+
+# Unix shell runs from here
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SCRIPT_NAME="$1"
+shift
+exec "${SCRIPT_DIR}/${SCRIPT_NAME}" "$@"
