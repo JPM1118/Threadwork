@@ -6,7 +6,8 @@
       "Bash(bd --no-daemon create:*)",
       "Bash(bd:*)",
       "Bash(chmod:*)",
-      "Bash(bash scripts/test-export.sh:*)"
+      "Bash(bash scripts/test-export.sh:*)",
+      "Bash(cat:*)"
     ],
     "deny": [],
     "ask": []

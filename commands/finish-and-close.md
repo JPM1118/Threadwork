@@ -18,6 +18,7 @@ Execute the landing strategy determined by the finishing skill. This command han
 ## Prerequisites
 
 This command should only be invoked by the `finishing` skill after verification:
+
 - All tasks closed
 - Tests passing
 - Landing strategy determined

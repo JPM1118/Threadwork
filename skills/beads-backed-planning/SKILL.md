@@ -5,6 +5,7 @@ Create a structured implementation plan using Beads as the source of truth. The 
 ## When to Use This Skill
 
 Use this skill when:
+
 - You have a clear understanding of what to build (from brainstorming or a design doc)
 - A feature branch/worktree is set up
 - You're ready to break work into implementable tasks
@@ -18,6 +19,7 @@ Use this skill when:
 ## Core Principle: Beads is Source of Truth
 
 **The plan IS the Beads structure.** Markdown is generated for human review but can always be regenerated from Beads. This ensures:
+
 - Plans survive conversation compaction
 - Dependencies are queryable with `bd ready`
 - Progress persists across sessions
@@ -27,6 +29,7 @@ Use this skill when:
 ### Step 1: Understand the Feature
 
 Review the design doc or problem statement. Identify:
+
 - The main goal (this becomes the epic)
 - Discrete, implementable pieces (these become tasks)
 - Dependencies between pieces
@@ -47,6 +50,7 @@ Capture the epic ID (e.g., `bd-a3f`) for linking tasks.
 ### Step 3: Break Down Into Tasks
 
 For each discrete piece of work, create a task. Tasks should be:
+
 - **Implementable in one session** (roughly 1-4 hours of work)
 - **Independently testable** (has clear acceptance criteria)
 - **Ordered by dependency** (can't do task 3 without task 2)
@@ -113,11 +117,13 @@ Create a human-readable plan document from the Beads structure.
 ## Task Overview
 
 ```
+
 Epic: {epic-id} ({Feature Name})
 ├── Task 1: {name} ({task-1-id}) - ready
 ├── Task 2: {name} ({task-2-id}) - blocked by {task-1-id}
 ├── Task 3: {name} ({task-3-id}) - blocked by {task-2-id}
 └── Task 4: {name} ({task-4-id}) - blocked by {task-3-id}
+
 ```
 
 ## Tasks
@@ -161,6 +167,7 @@ After all tasks complete, verify with:
 ### Step 6: Present for Review
 
 Show the user:
+
 1. The ASCII task tree
 2. Key details of each task
 3. The generated markdown file location
@@ -170,6 +177,7 @@ Ask for approval before proceeding to execution.
 ### Step 7: Handle Feedback
 
 If the user wants changes:
+
 1. Update the relevant Beads issues
 2. Regenerate the markdown
 3. Present again for approval
@@ -187,6 +195,7 @@ bd --no-daemon show {epic-id} --children
 ### Good Task Breakdown
 
 Each task should specify in the `design` field:
+
 - **Files to create/modify** (be specific)
 - **Expected behavior** (what it should do)
 - **Test cases** (what tests to write)
