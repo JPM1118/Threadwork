@@ -11,6 +11,7 @@ Don't execute an entire plan at once. Work in batches with review between each b
 ## When to Use This Skill
 
 Use this skill when:
+
 - You have a Beads-backed plan ready for implementation
 - Multiple tasks need to be executed in sequence
 - You want structured progress with quality gates
@@ -64,6 +65,7 @@ bd --no-daemon ready
 ```
 
 Create a mental map:
+
 - Total number of tasks
 - Dependencies between tasks
 - Current progress (any tasks already done?)
@@ -109,11 +111,13 @@ CRITICAL REVIEW COMPLETE:
 **Standard batch: 3 tasks**
 
 Why 3?
+
 - Large enough to make progress
 - Small enough to catch issues early
 - Allows course correction between batches
 
 Adjust batch size if:
+
 - Tasks are very small → increase to 4-5
 - Tasks are complex → decrease to 1-2
 - High risk changes → decrease to 1
@@ -121,6 +125,7 @@ Adjust batch size if:
 ### For Each Task in Batch
 
 1. **Get the ready task:**
+
    ```bash
    bd --no-daemon ready
    ```
@@ -142,6 +147,7 @@ Adjust batch size if:
    - Document in notes
 
 5. **Close the task (if orchestrator):**
+
    ```bash
    bd --no-daemon close {task-id} --reason "Complete. Tests: 42/42 passed. Review: passed."
    ```
@@ -221,24 +227,28 @@ bd --no-daemon edit {epic-id} --notes "FEEDBACK: Adding task for rate limiting"
 ### When to Stop Mid-Batch
 
 1. **Blocking Dependency**
+
    ```
    Task 3 requires config changes that affect other services.
    Stopping to discuss scope before proceeding.
    ```
 
 2. **Test Failures**
+
    ```
    Test suite has 5 failures after Task 2.
    Need debugging before continuing.
    ```
 
 3. **Design Flaw**
+
    ```
    Discovered that current approach won't scale.
    Need to revisit architecture before more tasks.
    ```
 
 4. **Scope Creep**
+
    ```
    Task 4 is much larger than estimated.
    Should break into subtasks before continuing.
@@ -261,6 +271,7 @@ bd --no-daemon edit {epic-id} --notes "FEEDBACK: Adding task for rate limiting"
 ### Mode A: Direct Execution (You Do the Work)
 
 When you're the one implementing:
+
 - Execute tasks directly using TDD skill
 - Request code review via code-review skill
 - Move to next task after review passes
@@ -268,6 +279,7 @@ When you're the one implementing:
 ### Mode B: Subagent Dispatch (Delegated Execution)
 
 When delegating to subagents:
+
 - Use subagent-driven-development skill
 - Dispatch one subagent per task
 - Receive completion reports

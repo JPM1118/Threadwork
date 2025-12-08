@@ -5,6 +5,7 @@ Explore a problem space and produce a design document that can inform implementa
 ## When to Use This Skill
 
 Use this skill when:
+
 - Starting work on a new feature with unclear requirements
 - Exploring different implementation approaches
 - Need to understand existing code before planning changes
@@ -13,6 +14,7 @@ Use this skill when:
 ## Purpose
 
 Brainstorming is the **discovery phase** before planning. The output is a design document that:
+
 - Captures the problem being solved
 - Documents constraints and requirements
 - Explores implementation approaches
@@ -24,6 +26,7 @@ Brainstorming is the **discovery phase** before planning. The output is a design
 ### Step 1: Understand the Request
 
 Clarify with the user:
+
 - **What problem are we solving?** (the "why")
 - **What are the constraints?** (time, compatibility, dependencies)
 - **What does success look like?** (acceptance criteria)
@@ -45,6 +48,7 @@ ls -la src/**/__tests__/
 ```
 
 Document what you find:
+
 - Existing implementations to follow
 - Patterns used in the codebase
 - Potential conflicts or integration points
@@ -54,17 +58,18 @@ Document what you find:
 
 For each viable approach, evaluate:
 
-| Criteria | Approach A | Approach B | Approach C |
-|----------|------------|------------|------------|
-| Complexity | | | |
-| Risk | | | |
-| Maintainability | | | |
-| Performance | | | |
-| Time to implement | | | |
+| Criteria          | Approach A | Approach B | Approach C |
+| ----------------- | ---------- | ---------- | ---------- |
+| Complexity        |            |            |            |
+| Risk              |            |            |            |
+| Maintainability   |            |            |            |
+| Performance       |            |            |            |
+| Time to implement |            |            |            |
 
 ### Step 4: Make Decisions
 
 For each key decision point:
+
 1. State the question
 2. List the options
 3. Explain the trade-offs
@@ -121,7 +126,9 @@ Create a design document at: `docs/designs/YYYY-MM-DD-{feature-slug}-design.md`
 {How it fits into the existing system}
 
 ```
+
 {ASCII diagram if helpful}
+
 ```
 
 ### Key Components
@@ -184,6 +191,7 @@ Create a design document at: `docs/designs/YYYY-MM-DD-{feature-slug}-design.md`
 ### Step 6: Review with User
 
 Present the design document and ask:
+
 - Does this capture the problem correctly?
 - Are there missing constraints?
 - Do you agree with the design decisions?
@@ -192,6 +200,7 @@ Present the design document and ask:
 ## Output
 
 The brainstorming skill produces:
+
 1. **Design document** saved to `docs/designs/`
 2. **Clear understanding** of what to build
 3. **Documented decisions** with rationale
@@ -200,6 +209,7 @@ The brainstorming skill produces:
 ## When to Stop Brainstorming
 
 Move to planning when:
+
 - [ ] Problem is clearly defined
 - [ ] Constraints are documented
 - [ ] Key decisions are made (or flagged as open)
@@ -208,12 +218,12 @@ Move to planning when:
 
 ## Error Handling
 
-| Situation | Response |
-|-----------|----------|
-| Requirements too vague | Ask clarifying questions before proceeding |
-| Multiple valid approaches | Present trade-offs, let user decide |
-| Blocked by missing info | Document the blocker, ask user for input |
-| Scope too large | Suggest breaking into multiple features |
+| Situation                 | Response                                   |
+| ------------------------- | ------------------------------------------ |
+| Requirements too vague    | Ask clarifying questions before proceeding |
+| Multiple valid approaches | Present trade-offs, let user decide        |
+| Blocked by missing info   | Document the blocker, ask user for input   |
+| Scope too large           | Suggest breaking into multiple features    |
 
 ## Important Constraints
 
