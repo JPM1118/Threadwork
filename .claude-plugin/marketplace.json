@@ -1,0 +1,21 @@
+{
+    "name": "threadwork-dev",
+    "owner": {
+        "name": "Jack McCormick"
+    },
+    "metadata": {
+        "description": "Threadwork development marketplace for local testing",
+        "version": "0.2.0"
+    },
+    "plugins": [
+        {
+            "name": "threadwork",
+            "source": "./",
+            "description": "Structured development workflows with persistent memory via Beads",
+            "version": "0.2.0",
+            "author": {
+                "name": "Jack McCormick"
+            }
+        }
+    ]
+}

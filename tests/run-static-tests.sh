@@ -152,6 +152,26 @@ else
 fi
 echo ""
 
+# Test 8: Marketplace manifest is valid JSON (for local development testing)
+echo "Test 8: Marketplace manifest validation"
+if validate_json "$ROOT_DIR_PY/.claude-plugin/marketplace.json"; then
+    echo "  ✓ marketplace.json is valid JSON"
+    ((PASS++))
+else
+    echo "  ✗ marketplace.json is NOT valid JSON"
+    ((FAIL++))
+fi
+
+# Check required fields
+if uv run python -c "import json; d=json.load(open('$ROOT_DIR_PY/.claude-plugin/marketplace.json')); assert 'name' in d and 'owner' in d and 'plugins' in d" 2>/dev/null; then
+    echo "  ✓ marketplace.json has required fields (name, owner, plugins)"
+    ((PASS++))
+else
+    echo "  ✗ marketplace.json missing required fields"
+    ((FAIL++))
+fi
+echo ""
+
 # Summary
 echo "========================================"
 echo "Test Summary"
