@@ -1,7 +1,7 @@
 {
   "name": "threadwork",
   "description": "Structured development workflows with persistent memory via Beads",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Jack McCormick"
   },
@@ -11,10 +11,35 @@
     "tdd",
     "beads",
     "planning",
-    "persistent-memory"
+    "persistent-memory",
+    "skills",
+    "code-review",
+    "testing"
   ],
   "license": "MIT",
   "dependencies": {
     "beads": ">=0.1.0"
-  }
+  },
+  "skills": [
+    "beads-backed-planning",
+    "beads-tdd-execution",
+    "brainstorming",
+    "code-review",
+    "condition-based-waiting",
+    "defense-in-depth",
+    "dispatching-parallel-agents",
+    "executing-plans",
+    "finishing",
+    "requesting-code-review",
+    "root-cause-tracing",
+    "sharing-skills",
+    "subagent-driven-development",
+    "systematic-debugging",
+    "testing-anti-patterns",
+    "testing-skills-with-subagents",
+    "using-threadwork",
+    "verification-before-completion",
+    "worktree-setup",
+    "writing-skills"
+  ]
 }
