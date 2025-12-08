@@ -260,7 +260,7 @@ function complexOperation(data) {
 Document root cause analysis in task notes:
 
 ```bash
-bd --no-daemon edit {task-id} --notes "
+bd edit {task-id} --notes "
 ROOT CAUSE ANALYSIS:
 - Symptom: getUserName() throwing 'undefined has no property id'
 - Stack trace: handleRequest → processOrder → sendNotification → formatMessage → getUserName

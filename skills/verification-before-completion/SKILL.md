@@ -113,10 +113,10 @@ When updating a Beads task as complete:
 npm test
 
 # 2. Only if verification passes, update Beads
-bd --no-daemon edit {task-id} --notes "VERIFIED COMPLETE: npm test → 42/42 passed"
+bd edit {task-id} --notes "VERIFIED COMPLETE: npm test → 42/42 passed"
 
 # 3. Close with evidence
-bd --no-daemon close {task-id} --reason "All tests passing (42/42). Build clean."
+bd close {task-id} --reason "All tests passing (42/42). Build clean."
 ```
 
 **Never close a task without fresh verification evidence in the reason.**

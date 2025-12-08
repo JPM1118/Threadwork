@@ -12,5 +12,4 @@ beads_metadata_branch: beads-metadata
 max_review_cycles: 3
 
 # Paths
-worktree_base_path: .claude-worktrees
 plan_docs_path: docs/plans

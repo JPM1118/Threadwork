@@ -44,5 +44,5 @@ The skill will interactively guide you through the brainstorming process and pro
 
 After brainstorming is complete:
 
-1. Use `worktree-setup` to create a feature branch
+1. Use `branch-setup` to create a feature branch
 2. Use `beads-backed-planning` to break the design into tasks

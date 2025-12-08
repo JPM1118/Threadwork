@@ -28,12 +28,14 @@ Epic: Threadwork-x76 (Beads Task Visualizer)
 Need a way to get Beads data into a format the React app can consume
 
 **What to Build:**
+
 - Create `scripts/export-beads.sh`
-- Run `bd --no-daemon show --json` for all issues
+- Run `bd show --json` for all issues
 - Output to `public/data/beads.json`
 - Handle case when no issues exist (empty array)
 
 **Acceptance Criteria:**
+
 - Running `./scripts/export-beads.sh` creates `public/data/beads.json` with valid JSON
 
 ---
@@ -46,6 +48,7 @@ Need a way to get Beads data into a format the React app can consume
 Main container that fetches data and renders status columns
 
 **What to Build:**
+
 - Create `src/components/KanbanBoard.jsx`
 - Create `src/components/KanbanColumn.jsx`
 - Fetch `beads.json` on component mount
@@ -54,6 +57,7 @@ Main container that fetches data and renders status columns
 - Handle loading and error states
 
 **Acceptance Criteria:**
+
 - KanbanBoard displays 4 columns (Ready, In Progress, Blocked, Completed) and loads data from beads.json
 
 ---
@@ -66,6 +70,7 @@ Main container that fetches data and renders status columns
 Display individual tasks with expandable details
 
 **What to Build:**
+
 - Create `src/components/TaskCard.jsx`
 - Show task title, ID, priority badge, status indicator
 - Click to expand and show full details
@@ -73,6 +78,7 @@ Display individual tasks with expandable details
 - Color coding by status
 
 **Acceptance Criteria:**
+
 - TaskCard shows task summary, expands to show full details including design and acceptance criteria
 
 ---
@@ -85,12 +91,14 @@ Display individual tasks with expandable details
 Create epic summary header and wire everything together in App.jsx
 
 **What to Build:**
+
 - Create `src/components/EpicHeader.jsx`
 - Update `src/App.jsx` to use all components
 - Update `src/App.css` for Kanban styling
 - EpicHeader shows epic title, description, progress (X/Y tasks done)
 
 **Acceptance Criteria:**
+
 - Complete visualizer shows epic header with progress bar and Kanban board with styled columns. App is fully functional.
 
 ---
@@ -98,9 +106,10 @@ Create epic summary header and wire everything together in App.jsx
 ## Validation Commands
 
 After all tasks complete, verify with:
+
 - `./scripts/export-beads.sh` - generates data
 - `npm run dev` - starts dev server
-- Open http://localhost:5173 - visual verification
+- Open <http://localhost:5173> - visual verification
 
 ---
-*Generated from Beads. Regenerate with: `bd --no-daemon show Threadwork-x76`*
+*Generated from Beads. Regenerate with: `bd show Threadwork-x76`*

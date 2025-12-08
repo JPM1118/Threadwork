@@ -68,7 +68,7 @@ Don't use when:
 ## Step 1: Get Ready Task
 
 ```bash
-bd --no-daemon ready
+bd ready
 ```
 
 Returns the next task ID to work on.
@@ -76,8 +76,8 @@ Returns the next task ID to work on.
 ## Step 2: Set Task In Progress
 
 ```bash
-bd --no-daemon edit {task-id} --status in_progress
-bd --no-daemon edit {task-id} --notes "Dispatching implementation subagent..."
+bd edit {task-id} --status in_progress
+bd edit {task-id} --notes "Dispatching implementation subagent..."
 ```
 
 ## Step 3: Dispatch Implementation Subagent
@@ -89,7 +89,7 @@ Use the Task tool with:
 
 Prompt: "Implement task {task-id} from epic {epic-id}.
 
-1. Read the task: bd --no-daemon show {task-id}
+1. Read the task: bd show {task-id}
 2. Use the beads-tdd-execution skill to implement it
 3. Follow RED-GREEN-REFACTOR strictly
 4. Update task notes with progress
@@ -104,7 +104,6 @@ CRITICAL RULES:
 - Do NOT create new issues - report discoveries to me
 - Do NOT change task status - I handle lifecycle
 - Do NOT skip tests - RED before GREEN
-- Always use bd --no-daemon
 "
 ```
 
@@ -165,7 +164,7 @@ Return specific issues with file:line references."
 ### If Review Passes (No CRITICAL or IMPORTANT issues)
 
 ```bash
-bd --no-daemon edit {task-id} --notes "
+bd edit {task-id} --notes "
 IMPLEMENTATION: Complete
 TESTS: 42/42 passed
 REVIEW: Passed (0 critical, 0 important, 1 minor deferred)
@@ -214,7 +213,7 @@ After 3 cycles: STOP and escalate to human
 Only close after verification:
 
 ```bash
-bd --no-daemon close {task-id} --reason "
+bd close {task-id} --reason "
 Complete. Implementation verified.
 - Tests: 42/42 passed
 - Review: Passed after 1 fix cycle
@@ -236,7 +235,6 @@ Complete. Implementation verified.
 ```
 ✓ "Do NOT create new issues"
 ✓ "Do NOT change task status"
-✓ "Always use bd --no-daemon"
 ✓ "Report exact test counts"
 ```
 
@@ -260,13 +258,13 @@ As orchestrator, you decide:
 
 1. **Add to plan** (if significant):
    ```bash
-   bd --no-daemon create --type task --title "Add rate limiting" \
+   bd create --type task --title "Add rate limiting" \
      --parent {epic-id} --description "Discovered during JWT implementation"
    ```
 
 2. **Note for later** (if minor):
    ```bash
-   bd --no-daemon edit {epic-id} --notes "DISCOVERY: Consider rate limiting (minor)"
+   bd edit {epic-id} --notes "DISCOVERY: Consider rate limiting (minor)"
    ```
 
 3. **Ignore** (if not relevant to this epic)
@@ -316,11 +314,11 @@ Orchestrator maintains task lifecycle in Beads:
 
 ```bash
 # Only orchestrator changes status
-bd --no-daemon edit {task-id} --status in_progress
-bd --no-daemon close {task-id} --reason "..."
+bd edit {task-id} --status in_progress
+bd close {task-id} --reason "..."
 
 # Subagents only update notes
-bd --no-daemon edit {task-id} --notes "Progress: ..."
+bd edit {task-id} --notes "Progress: ..."
 ```
 
 ## Example Session

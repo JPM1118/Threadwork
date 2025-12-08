@@ -21,7 +21,7 @@ This command invokes the **beads-backed-planning** skill to:
 ## Prerequisites
 
 - Threadwork initialized (`.threadwork.yaml` exists)
-- Beads initialized (`bd --no-daemon status` works)
+- Beads initialized (`bd status` works)
 - A design doc or clear understanding of what to build (ideally from `/brainstorm`)
 
 ## Execution

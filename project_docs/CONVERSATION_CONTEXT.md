@@ -185,7 +185,7 @@ Summary of the planning discussion flow for future reference.
 
 ### Key Decisions from Session 3
 
-**Why always --no-daemon:**
+~~**Why always --no-daemon:**~~
 
 - Daemon benefits (debounce, RPC, auto-sync) irrelevant for agent workflows
 - Eliminates worktree path confusion entirely

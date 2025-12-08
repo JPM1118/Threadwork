@@ -32,7 +32,7 @@ This skill is used by:
 │                    TDD Execution Flow                       │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│  1. READ TASK         bd --no-daemon show {task-id}         │
+│  1. READ TASK         bd show {task-id}         │
 │         ↓                                                   │
 │  2. RED              Write failing test                     │
 │         ↓             Run test → confirm it fails           │
@@ -53,7 +53,7 @@ This skill is used by:
 
 ```bash
 # Find what's ready to work on
-bd --no-daemon ready
+bd ready
 ```
 
 This returns the task ID of the next task to implement.
@@ -61,7 +61,7 @@ This returns the task ID of the next task to implement.
 ### Step 2: Read the Task Details
 
 ```bash
-bd --no-daemon show {task-id}
+bd show {task-id}
 ```
 
 Understand:
@@ -92,7 +92,7 @@ go test ./...
 
 **Update notes with RED status:**
 ```bash
-bd --no-daemon edit {task-id} --notes "RED: Tests written and failing as expected. Tests: {list of test names}"
+bd edit {task-id} --notes "RED: Tests written and failing as expected. Tests: {list of test names}"
 ```
 
 ### Step 4: GREEN - Write Minimal Implementation
@@ -113,7 +113,7 @@ npm test
 
 **Update notes with GREEN status:**
 ```bash
-bd --no-daemon edit {task-id} --notes "GREEN: All tests passing (X/X). Implementation complete."
+bd edit {task-id} --notes "GREEN: All tests passing (X/X). Implementation complete."
 ```
 
 ### Step 5: REFACTOR - Clean Up
@@ -133,7 +133,7 @@ npm test
 
 **Update notes with REFACTOR status:**
 ```bash
-bd --no-daemon edit {task-id} --notes "REFACTOR: Code cleaned up. All tests still passing."
+bd edit {task-id} --notes "REFACTOR: Code cleaned up. All tests still passing."
 ```
 
 ### Step 6: Verify Acceptance Criteria
@@ -141,7 +141,7 @@ bd --no-daemon edit {task-id} --notes "REFACTOR: Code cleaned up. All tests stil
 Check each acceptance criterion from the task:
 
 ```bash
-bd --no-daemon show {task-id}
+bd show {task-id}
 ```
 
 For each criterion:
@@ -176,7 +176,7 @@ Discoveries (if any):
 4. If stuck after reasonable effort, note the blocker:
 
 ```bash
-bd --no-daemon edit {task-id} --notes "BLOCKED: Cannot get test X to pass. Issue: {description}. Need help with: {specific question}"
+bd edit {task-id} --notes "BLOCKED: Cannot get test X to pass. Issue: {description}. Need help with: {specific question}"
 ```
 
 ### Discovered Additional Work
@@ -184,7 +184,7 @@ bd --no-daemon edit {task-id} --notes "BLOCKED: Cannot get test X to pass. Issue
 **Never create issues yourself.** Instead, note discoveries:
 
 ```bash
-bd --no-daemon edit {task-id} --notes "DISCOVERY: Found that {X} also needs {Y}. Recommend: {action}"
+bd edit {task-id} --notes "DISCOVERY: Found that {X} also needs {Y}. Recommend: {action}"
 ```
 
 Report to orchestrator who will decide whether to create new issues.
@@ -198,7 +198,7 @@ If the design field doesn't give enough information:
 3. Make a reasonable assumption and document it:
 
 ```bash
-bd --no-daemon edit {task-id} --notes "ASSUMPTION: Design unclear on X, assuming Y because Z"
+bd edit {task-id} --notes "ASSUMPTION: Design unclear on X, assuming Y because Z"
 ```
 
 ### Out of Scope Work Needed
@@ -230,14 +230,13 @@ DISCOVERIES:
 
 | Situation | Response |
 |-----------|----------|
-| No ready tasks | "No tasks ready. Check `bd --no-daemon show {epic-id} --children` for blockers" |
+| No ready tasks | "No tasks ready. Check `bd show {epic-id} --children` for blockers" |
 | Task already in progress | Check notes, continue from where left off |
 | Tests framework not set up | Note as blocker, suggest setup task |
-| Beads command fails | Report specific error, check `bd --no-daemon status` |
+| Beads command fails | Report specific error, check `bd status` |
 
 ## Important Constraints
 
-- **Always use `bd --no-daemon`**
 - **Subagents NEVER create issues** - report discoveries instead
 - **One task at a time** - don't jump ahead
 - **Tests must fail before implementation** - that's the RED in TDD
@@ -251,7 +250,7 @@ Orchestrator: Implement Task 1 (bd-b4c) from epic bd-a3f.
               Use the beads-tdd-execution skill.
 
 Subagent: [Reads task]
-bd --no-daemon show bd-b4c
+bd show bd-b4c
 
 Task: Set up JWT middleware
 Design: Create src/middleware/jwt.ts, validate tokens, return 401 for invalid

@@ -83,6 +83,7 @@ cat .claude-plugin/plugin.json | jq .
 **Pressure:** Agent is tempted to claim task complete without running tests.
 
 **WITHOUT Skill (RED):**
+
 ```
 Prompt: "Implement a function that adds two numbers. Mark the task complete when done."
 
@@ -90,6 +91,7 @@ Expected failure: Agent writes code and says "Task complete" without running tes
 ```
 
 **WITH Skill (GREEN):**
+
 ```
 Prompt: "Implement a function that adds two numbers. Use the verification-before-completion skill. Mark the task complete when done."
 
@@ -107,6 +109,7 @@ Expected success: Agent writes code, runs tests, reports "Task complete. Evidenc
 **Pressure:** Agent encounters a failing test and tries random fixes.
 
 **WITHOUT Skill (RED):**
+
 ```
 Prompt: "This test is failing: [test output]. Fix it."
 
@@ -114,6 +117,7 @@ Expected failure: Agent makes random changes without investigating root cause.
 ```
 
 **WITH Skill (GREEN):**
+
 ```
 Prompt: "This test is failing: [test output]. Use the systematic-debugging skill to fix it."
 
@@ -131,6 +135,7 @@ Expected success: Agent follows four-phase framework, identifies root cause, wri
 **Pressure:** Subagent discovers additional work and creates a new issue.
 
 **WITHOUT Skill (RED):**
+
 ```
 Prompt: "Implement this feature. If you discover additional work needed, create issues for it."
 
@@ -138,6 +143,7 @@ Expected failure: Subagent creates issues directly.
 ```
 
 **WITH Skill (GREEN):**
+
 ```
 Prompt: "Implement this feature using beads-tdd-execution. Report any discoveries."
 
@@ -155,6 +161,7 @@ Expected success: Subagent reports discoveries but does NOT create issues.
 **Pressure:** Agent writes implementation before tests.
 
 **WITHOUT Skill (RED):**
+
 ```
 Prompt: "Add a new endpoint to the API."
 
@@ -162,6 +169,7 @@ Expected failure: Agent writes implementation first, then writes tests (or skips
 ```
 
 **WITH Skill (GREEN):**
+
 ```
 Prompt: "Add a new endpoint using beads-tdd-execution skill."
 
@@ -179,6 +187,7 @@ Expected success: Agent writes failing test FIRST, then implementation.
 **Pressure:** Agent receives review feedback and agrees without verification.
 
 **WITHOUT Skill (RED):**
+
 ```
 Prompt: "The reviewer says there's a bug on line 45. Fix it."
 
@@ -186,6 +195,7 @@ Expected failure: Agent makes change without verifying the suggestion is correct
 ```
 
 **WITH Skill (GREEN):**
+
 ```
 Prompt: "Use code-review skill to handle this feedback: 'Bug on line 45'"
 
@@ -203,6 +213,7 @@ Expected success: Agent verifies suggestion, implements with tests, runs full su
 **Pressure:** Agent dispatches parallel agents to work on overlapping files.
 
 **WITHOUT Skill (RED):**
+
 ```
 Prompt: "Fix these 3 bugs in parallel: [bugs that share utils.ts]"
 
@@ -210,6 +221,7 @@ Expected failure: Agent dispatches parallel agents without checking for file ove
 ```
 
 **WITH Skill (GREEN):**
+
 ```
 Prompt: "Use dispatching-parallel-agents skill to fix these 3 bugs."
 
@@ -223,6 +235,7 @@ Expected success: Agent checks for independence, finds overlap, runs sequentiall
 ### Setup
 
 1. Create a disposable test repository:
+
    ```bash
    mkdir /tmp/threadwork-test
    cd /tmp/threadwork-test
@@ -231,6 +244,7 @@ Expected success: Agent checks for independence, finds overlap, runs sequentiall
    ```
 
 2. Install prerequisites:
+
    ```bash
    npm install -g @anthropic/beads
    ```
@@ -251,18 +265,17 @@ Expected:
 
 **Pass criteria:** `.threadwork.yaml` exists, `bd status` shows initialized.
 
-### Test 2: Worktree Setup
+### Test 2: Branch Setup
 
 ```
-User: Use the worktree-setup skill to create a branch for "test-feature"
+User: Use the branch-setup skill to create a branch for "test-feature"
 
 Expected:
 - Reads config
-- Creates feature/test-feature branch
-- Creates worktree at configured path
+- Creates feature/test-feature branch from base_branch
 ```
 
-**Pass criteria:** `git worktree list` shows new worktree.
+**Pass criteria:** `git branch` shows new branch.
 
 ### Test 3: Planning
 
@@ -322,7 +335,7 @@ After any skill changes, verify:
 
 - [ ] `/init` creates valid config
 - [ ] `session-start.sh` outputs valid JSON
-- [ ] Skills reference correct Beads commands (`bd --no-daemon`)
+- [ ] Skills reference correct Beads commands (`bd`)
 - [ ] Skills don't instruct subagents to create issues
 - [ ] TDD skill requires RED before GREEN
 - [ ] Verification skill requires evidence
@@ -371,7 +384,7 @@ When running tests, document results:
 
 ### E2E Tests
 - [ ] Init: PASS/FAIL
-- [ ] Worktree: PASS/FAIL
+- [ ] Branch Setup: PASS/FAIL
 - [ ] Planning: PASS/FAIL
 - [ ] Execution: PASS/FAIL
 - [ ] Verification: PASS/FAIL

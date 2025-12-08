@@ -29,12 +29,6 @@
       "minimum": 1,
       "maximum": 10
     },
-    "worktree_base_path": {
-      "type": "string",
-      "description": "Base path for git worktrees (relative to home directory or absolute)",
-      "default": ".claude-worktrees",
-      "examples": [".claude-worktrees", "/tmp/worktrees"]
-    },
     "plan_docs_path": {
       "type": "string",
       "description": "Path where plan markdown files are generated",

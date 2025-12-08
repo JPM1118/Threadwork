@@ -20,12 +20,6 @@ beads_metadata_branch: beads-metadata
 # Maximum fix attempts before escalating to human review
 max_review_cycles: 3
 
-# Worktree Configuration
-# ----------------------
-# Base path for git worktrees (relative to home or absolute)
-# Worktrees will be created at: {worktree_base_path}/{repo-name}/{branch-name}
-worktree_base_path: .claude-worktrees
-
 # Documentation Configuration
 # ---------------------------
 # Path where plan markdown files are generated (relative to repo root)

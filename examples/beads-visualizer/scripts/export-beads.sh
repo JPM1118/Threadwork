@@ -13,7 +13,7 @@ OUTPUT_FILE="$OUTPUT_DIR/beads.json"
 mkdir -p "$OUTPUT_DIR"
 
 # Get all issue IDs (extract first column from bd list output)
-ISSUE_IDS=$(bd --no-daemon list 2>/dev/null | awk '{print $1}' | tr '\n' ' ')
+ISSUE_IDS=$(bd list 2>/dev/null | awk '{print $1}' | tr '\n' ' ')
 
 if [ -z "$ISSUE_IDS" ]; then
     # No issues - output empty array
@@ -21,6 +21,6 @@ if [ -z "$ISSUE_IDS" ]; then
     echo "No issues found. Created empty array."
 else
     # Export all issues as JSON
-    bd --no-daemon show --json $ISSUE_IDS > "$OUTPUT_FILE"
+    bd show --json $ISSUE_IDS > "$OUTPUT_FILE"
     echo "Exported issues to $OUTPUT_FILE"
 fi
