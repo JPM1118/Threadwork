@@ -5,6 +5,7 @@ Assess feature completeness and determine the appropriate landing strategy (merg
 ## When to Use This Skill
 
 Use this skill when:
+
 - All tasks in an epic are complete
 - Code review has passed
 - You're ready to land the feature
@@ -26,6 +27,7 @@ bd --no-daemon show {epic-id} --children
 ```
 
 Verify:
+
 - [ ] All tasks are closed
 - [ ] No tasks are blocked or in-progress
 - [ ] Epic description matches what was built
@@ -57,6 +59,7 @@ git log origin/{base_branch}..HEAD --oneline
 ```
 
 If there are uncommitted changes:
+
 - Commit them with appropriate message
 - Or stash if they shouldn't be included
 
@@ -73,6 +76,7 @@ If there are uncommitted changes:
 | Risky changes | No | Yes |
 
 **Read project configuration:**
+
 ```bash
 cat .threadwork.yaml
 ```
@@ -86,11 +90,13 @@ Based on assessment, invoke the appropriate action:
 #### Option A: Direct Merge (if allowed)
 
 Use when:
+
 - Base branch is not protected
 - No PR required by workflow
 - All checks pass locally
 
 **Invoke `/finish-and-close` command:**
+
 ```
 /finish-and-close --epic {epic-id} --strategy merge
 ```
@@ -98,11 +104,13 @@ Use when:
 #### Option B: Create Pull Request
 
 Use when:
+
 - Base branch is protected
 - Team review required
 - CI/CD validation needed
 
 **Invoke `/finish-and-close` command:**
+
 ```
 /finish-and-close --epic {epic-id} --strategy pr
 ```
